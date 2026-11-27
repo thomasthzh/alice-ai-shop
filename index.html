@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天童爱丽丝AI的小店 · Millennium Digital Supply</title>
+  <meta name="description" content="聚合 30 家源头渠道、150+ 严选 AI 会员代充、克劳德、哈基米、格洛克、影音创作与海外开发配套，24H 自动秒发卡密。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Overhead Light Ray (Resend / Linear Pattern) -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Top Navbar (Linear / Polar / OpenRouter Pattern) -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="nav-brand">
+        <img src="https://qn.ldxp.cn/d5/3a2e854e5e617926494ae61903a273.gif" alt="天童爱丽丝AI" class="nav-brand__avatar" width="30" height="30" />
+        <span class="nav-brand__name">天童爱丽丝AI</span>
+        <span class="nav-brand__badge">已认证 · 保证金￥100</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#catalog" class="nav-link">严选目录</a>
+        <a href="https://wzyp.cn/orderquery" target="_blank" rel="noopener" class="nav-link">查单提卡</a>
+        <a href="https://wzyp.cn/item/vau8ze" target="_blank" rel="noopener" class="nav-link">免费反代教程</a>
+        <a href="https://wzyp.cn/shop/JIAJMX2L" target="_blank" rel="noopener" class="nav-link">链动原站 ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="openCmdBtn" class="cmd-trigger" aria-label="打开快捷搜索面板">
+          <span class="cmd-trigger__icon">⌕</span>
+          <span class="cmd-trigger__text">搜索 150 款商品…</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+        <button type="button" id="themeToggle" class="icon-pill" aria-label="切换深浅模式" title="切换暗黑 / 浅色模式">
+          <span id="themeIcon">☀</span>
+        </button>
+        <button type="button" id="copyWechatNav" class="cta-pill">客服微信</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modern Two-Tone Editorial Hero (Linear / Polar / Resend Pattern) -->
+  <section id="top" class="hero">
+    <div class="container hero__inner">
+      <div class="hero__eyebrow">
+        <span class="status-dot"></span>
+        <span>30 家源头渠道实时直供 · 满减优惠券已生效</span>
+      </div>
+      <h1 class="hero__title">
+        更稳、更透明的 AI 与数字权益补给站<span class="hero__title-muted">，为 sensei 严选全网低价现货。</span>
+      </h1>
+      <p class="hero__desc">
+        未标「人工」商品均支持 <strong>24H 全自动发卡</strong>，拍下即凭查单密码提取；含【拍前加微】的人工验证/远程服务请先联系微信 <code class="mono-pill">TTAliceTHZH</code> 确认在线。
+      </p>
+
+      <div class="hero__actions">
+        <a href="#catalog" class="btn-primary-pill">浏览全部 150 款现货</a>
+        <a href="https://wzyp.cn/shop/JIAJMX2L" target="_blank" rel="noopener" class="btn-ghost-pill">直达链动收银台 ↗</a>
+        <div class="hero__coupons" aria-label="店铺满减券">
+          <span class="discount-chip">满￥80 减￥3</span>
+          <span class="discount-chip">满￥500 减￥15</span>
+          <span class="discount-chip">满￥1000 减￥30</span>
+        </div>
+      </div>
+
+      <!-- Hairline-Divided Telemetry Strip (Linear / Stripe Pattern) -->
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <span class="metric-label">在售严选商品</span>
+          <strong class="metric-val" id="metricSkuCount">150</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">接入源头货源商</span>
+          <strong class="metric-val">30</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">发货履约速度</span>
+          <strong class="metric-val metric-val--emerald">24H 秒发</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">聚合支付通道费</span>
+          <strong class="metric-val">+3.0% 透明试算</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Faceted Catalog (OpenRouter /Models Zero-Scrollbar Architecture) -->
+  <main id="catalog" class="container catalog-layout">
+    <!-- Left Collapsible Faceted Sidebar (Zero Horizontal Scrollbars!) -->
+    <aside class="sidebar" id="filterSidebar" aria-label="多维筛选边栏">
+      <div class="sidebar__head">
+        <span class="sidebar__title">筛选与专区</span>
+        <button type="button" id="resetFiltersBtn" class="reset-link" hidden>重置全部</button>
+      </div>
+
+      <!-- Facet 1: Categories (All 11 visible cleanly, zero scrollbar) -->
+      <div class="facet-group">
+        <button type="button" class="facet-toggle" aria-expanded="true" data-facet="cats">
+          <span>商品专区 (11)</span>
+          <span class="facet-chevron">⌄</span>
+        </button>
+        <div class="facet-body" id="facetCats"></div>
+      </div>
+
+      <!-- Facet 2: Fulfillment Mode -->
+      <div class="facet-group">
+        <button type="button" class="facet-toggle" aria-expanded="true" data-facet="mode">
+          <span>履约方式</span>
+          <span class="facet-chevron">⌄</span>
+        </button>
+        <div class="facet-body" id="facetMode">
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="ALL" checked /> <span>全部方式</span></label>
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="24H秒发" /> <span>⚡ 24H 自动秒发</span></label>
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="人工协助" /> <span>👩‍💻 人工远程协助</span></label>
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="免费干货" /> <span>📖 免费干货教程</span></label>
+        </div>
+      </div>
+
+      <!-- Facet 3: Price Range -->
+      <div class="facet-group">
+        <button type="button" class="facet-toggle" aria-expanded="true" data-facet="price">
+          <span>价格区间</span>
+          <span class="facet-chevron">⌄</span>
+        </button>
+        <div class="facet-body" id="facetPrice">
+          <label class="facet-radio"><input type="radio" name="priceFilter" value="ALL" checked /> <span>不限价格</span></label>
+          <label class="facet-radio"><input type="radio" name="priceFilter" value="0-50" /> <span>￥50 以下（入门/验证）</span></label>
+          <label class="facet-radio"><input type="radio" name="priceFilter" value="50-300" /> <span>￥50 – ￥300（主力月卡）</span></label>
+          <label class="facet-radio"><input type="radio" name="priceFilter" value="300-1000" /> <span>￥300 – ￥1,000（Pro/Max）</span></label>
+          <label class="facet-radio"><input type="radio" name="priceFilter" value="1000+" /> <span>￥1,000 以上（顶配/年卡）</span></label>
+        </div>
+      </div>
+
+      <!-- Facet 4: Featured Only -->
+      <div class="facet-group facet-group--last">
+        <label class="switch-row">
+          <span>★ 仅看主推爆款</span>
+          <input type="checkbox" id="onlyFeatured" class="switch-input" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- Right Catalog Feed -->
+    <section class="feed" aria-label="商品列表">
+      <!-- Single Tidy Toolbar (OpenRouter Pattern) -->
+      <div class="toolbar">
+        <div class="toolbar__search">
+          <span class="toolbar__search-icon">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="toolbar__input"
+            placeholder="输入关键词即时筛选（如 Plus、Pro 200、克劳德、哈基米、格洛克、Canva、手机验证）…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="toolbar__controls">
+          <select id="sortSelect" class="toolbar__select" aria-label="排序方式">
+            <option value="default">直充最前 · 低价优先</option>
+            <option value="price-asc">纯价格由低到高</option>
+            <option value="price-desc">纯价格由高到低</option>
+          </select>
+
+          <div class="segmented" role="group" aria-label="切换视图">
+            <button type="button" id="viewGridBtn" class="segmented__btn is-active">卡片</button>
+            <button type="button" id="viewListBtn" class="segmented__btn">列表</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-meta">
+        <span id="resultSummary">正在加载目录…</span>
+        <span class="feed-meta__hint">点击任意商品展开右侧「券后实付试算与提卡抽屉」</span>
+      </div>
+
+      <!-- Card Grid View -->
+      <div id="gridContainer" class="sku-grid"></div>
+
+      <!-- Clean List / Table View (OpenRouter /models Style) -->
+      <div id="listContainer" class="sku-list" hidden></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" hidden>
+        <p>未找到匹配当前筛选条件的商品。</p>
+        <button type="button" id="emptyResetBtn" class="btn-ghost-pill">清除筛选并查看全部</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong class="footer__brand">天童爱丽丝AI的小店</strong>
+        <span class="footer__meta">链动小铺实名担保商户 · 编号 JIAJMX2L</span>
+      </div>
+      <div class="footer__links">
+        <a href="https://wzyp.cn/shop/JIAJMX2L" target="_blank" rel="noopener">链动官方店铺</a>
+        <a href="https://wzyp.cn/orderquery" target="_blank" rel="noopener">订单查询提卡</a>
+        <button type="button" id="copyWechatFooter" class="footer__link-btn">微信：TTAliceTHZH</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Checkout & Transparent Billing Drawer (Polar / Stripe / Whop Pattern) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="checkoutDrawer" class="drawer" aria-label="商品详情与结账试算抽屉" aria-hidden="true">
+    <div class="drawer__inner" id="drawerContent"></div>
+  </aside>
+
+  <!-- Raycast / Linear Style ⌘K Command Palette Modal -->
+  <div id="cmdBackdrop" class="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="快捷搜索命令面板">
+      <div class="cmd-dialog__head">
+        <span class="cmd-dialog__icon">⌕</span>
+        <input type="text" id="cmdInput" class="cmd-dialog__input" placeholder="快速搜索任意 AI 代充、成品号、工具或手机验证…" autocomplete="off" />
+        <kbd class="cmd-kbd">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-dialog__list"></div>
+      <div class="cmd-dialog__foot">
+        <span>↑↓ 选择</span>
+        <span>↵ 打开试算抽屉</span>
+        <span>ESC 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast -->
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script src="./catalog.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
