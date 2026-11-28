@@ -99,6 +99,24 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  const COVER_MAP = {
+    "🔥 OpenAI / Codex 官方直充": "./covers/cover_01.png",
+    "🤖 OpenAI / Codex 成品与拼车": "./covers/cover_02.png",
+    "🎭 克劳德 官方代充与Max专区": "./covers/cover_03.png",
+    "✨ 克劳德 成品号与KYC认证": "./covers/cover_04.png",
+    "💎 哈基米 / 反重力专区": "./covers/cover_05.png",
+    "🚀 xAI / 格洛克会员专区": "./covers/cover_06.png",
+    "⚡ Kiro / 视频生成 / 中转额度": "./covers/cover_07.png",
+    "🎬 影音社媒 / 创作与效率工具": "./covers/cover_08.png",
+    "💳 海外虚拟卡 / 云服 / 纯净IP": "./covers/cover_09.png",
+    "📧 耐用邮箱与美卡手机验证": "./covers/cover_10.png",
+    "📖 免费干货教程【勿拍直接看】": "./covers/cover_11.png"
+  };
+
+  function getCover(catName) {
+    return COVER_MAP[catName] || "./covers/cover_01.png";
+  }
+
   function extractIcon(catName) {
     const first = Array.from(catName)[0];
     return first || "✦";
@@ -227,26 +245,29 @@
         .map((it) => {
           const isGuide = it.mode === "免费干货";
           const isManual = it.mode === "人工协助";
+          const coverSrc = getCover(it.category);
           return `
             <article class="sku-card" data-key="${escapeHtml(it.key)}">
-              <div>
-                <div class="sku-card__top">
-                  <span class="squircle-icon">${escapeHtml(extractIcon(it.category))}</span>
-                  <div class="sku-card__meta-right">
-                    ${it.featured ? `<span class="pill-tag pill-tag--hot">主推</span>` : ""}
-                    <span class="pill-tag ${isManual ? "pill-tag--manual" : "pill-tag--auto"}">${escapeHtml(it.mode)}</span>
-                  </div>
+              <div class="sku-card__cover-wrap">
+                <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(it.title)}" class="sku-card__cover" loading="lazy" />
+                <div class="sku-card__cover-badges">
+                  ${it.featured ? `<span class="pill-tag pill-tag--hot">主推</span>` : ""}
+                  <span class="pill-tag ${isManual ? "pill-tag--manual" : "pill-tag--auto"}">${escapeHtml(it.mode)}</span>
                 </div>
-                <h3 class="sku-card__title">${escapeHtml(it.title)}</h3>
-                <p class="sku-card__sub">
-                  <span>${escapeHtml(stripIcon(it.category))}</span>
-                  <span>·</span>
-                  <span class="mono">库存 ${escapeHtml(it.stock)}</span>
-                </p>
               </div>
-              <div class="sku-card__foot">
-                <span class="price-num">${isGuide ? "免费看" : "￥" + it.price.toFixed(2).replace(/\.00$/, "")} ${it.minQty > 1 ? `<small>${it.minQty}件起</small>` : ""}</span>
-                <span class="card-cta">试算 / 提卡 →</span>
+              <div class="sku-card__body">
+                <div>
+                  <h3 class="sku-card__title" style="margin-top:0;">${escapeHtml(it.title)}</h3>
+                  <p class="sku-card__sub">
+                    <span>${escapeHtml(stripIcon(it.category))}</span>
+                    <span>·</span>
+                    <span class="mono">库存 ${escapeHtml(it.stock)}</span>
+                  </p>
+                </div>
+                <div class="sku-card__foot">
+                  <span class="price-num">${isGuide ? "免费看" : "￥" + it.price.toFixed(2).replace(/\.00$/, "")} ${it.minQty > 1 ? `<small>${it.minQty}件起</small>` : ""}</span>
+                  <span class="card-cta">试算 / 提卡 →</span>
+                </div>
               </div>
             </article>
           `;
@@ -339,6 +360,8 @@
         </div>
         <button type="button" class="drawer__close" id="closeDrawerBtn" aria-label="关闭抽屉">✕</button>
       </div>
+
+      <img src="${escapeHtml(getCover(item.category))}" alt="${escapeHtml(item.title)}" class="drawer__cover" />
 
       <h2 class="drawer__title">${escapeHtml(item.title)}</h2>
 
