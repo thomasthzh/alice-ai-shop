@@ -103,7 +103,7 @@
     "🔥 OpenAI / Codex 官方直充": "./covers/cover_01.png",
     "🤖 OpenAI / Codex 成品与拼车": "./covers/cover_02.png",
     "🎭 克劳德 官方代充与Max专区": "./covers/cover_03.png",
-    "✨ 克劳德 成品号与KYC认证": "./covers/cover_04.png",
+    "✨ 克劳德 质保成品号": "./covers/cover_04.png",
     "💎 哈基米 / 反重力专区": "./covers/cover_05.png",
     "🚀 xAI / 格洛克会员专区": "./covers/cover_06.png",
     "⚡ Kiro / 视频生成 / 中转额度": "./covers/cover_07.png",
