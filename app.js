@@ -109,7 +109,7 @@
     "⚡ Kiro / 视频生成 / 中转额度": "./covers/cover_07.png",
     "🎬 影音社媒 / 创作与效率工具": "./covers/cover_08.png",
     "💳 海外虚拟卡 / 云服 / 纯净IP": "./covers/cover_09.png",
-    "📧 耐用邮箱与美卡手机验证": "./covers/cover_10.png",
+    "📱 海外实卡手机验证": "./covers/cover_10.png",
     "📖 免费干货教程【勿拍直接看】": "./covers/cover_11.png"
   };
 
