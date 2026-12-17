@@ -1068,6 +1068,54 @@ window.ALICE_SHOP_DATA = {
       "url": "https://wzyp.cn/item/evwpcd",
       "minQty": 1,
       "featured": true
+    },
+    {
+      "key": "CDX-1X01",
+      "title": "【Codex自助手机验证】一次性兑换码 100%包成功",
+      "category": "📱 海外实卡手机验证",
+      "price": 1.1,
+      "stock": "库存充足",
+      "sales": 0,
+      "mode": "24H秒发",
+      "url": "https://wzyp.cn/shop/JIAJMX2L",
+      "minQty": 1,
+      "featured": true
+    },
+    {
+      "key": "CDX-ZA01",
+      "title": "Codex 南非单次手机验证",
+      "category": "📱 海外实卡手机验证",
+      "price": 1.64,
+      "stock": "31张",
+      "sales": 0,
+      "mode": "24H秒发",
+      "url": "https://wzyp.cn/shop/JIAJMX2L",
+      "minQty": 1,
+      "featured": false
+    },
+    {
+      "key": "CDX-AR01",
+      "title": "Codex 阿根廷单次手机验证",
+      "category": "📱 海外实卡手机验证",
+      "price": 1.75,
+      "stock": "24张",
+      "sales": 0,
+      "mode": "24H秒发",
+      "url": "https://wzyp.cn/shop/JIAJMX2L",
+      "minQty": 1,
+      "featured": false
+    },
+    {
+      "key": "kqibjj",
+      "title": "Codex 美区高质量单次手机验证",
+      "category": "📱 海外实卡手机验证",
+      "price": 2.63,
+      "stock": "244张",
+      "sales": 0,
+      "mode": "24H秒发",
+      "url": "https://wzyp.cn/item/kqibjj",
+      "minQty": 1,
+      "featured": true
     }
   ]
 };
