@@ -101,7 +101,7 @@
 
   const COVER_MAP = {
     "🔥 OpenAI / Codex 官方直充": "./covers/cover_01.png",
-    "🤖 OpenAI / Codex 成品与拼车": "./covers/cover_02.png",
+    "🤖 OpenAI / Codex 质保成品号": "./covers/cover_02.png",
     "🎭 克劳德 官方代充与Max专区": "./covers/cover_03.png",
     "✨ 克劳德 质保成品号": "./covers/cover_04.png",
     "💎 哈基米 官方代充专区": "./covers/cover_05.png",
