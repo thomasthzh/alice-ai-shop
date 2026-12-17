@@ -109,18 +109,6 @@ window.ALICE_SHOP_DATA = {
       "featured": false
     },
     {
-      "key": "l2lksk",
-      "title": "【plus半价充值】|官方正价充自己号|质保一个月订阅【带官方账单】",
-      "category": "🔥 OpenAI / Codex 官方直充",
-      "price": 73.7,
-      "stock": "18张",
-      "sales": 0,
-      "mode": "24H秒发",
-      "url": "https://wzyp.cn/item/l2lksk",
-      "minQty": 1,
-      "featured": false
-    },
-    {
       "key": "jn1916",
       "title": "格洛克xAI Plus(三合一)官方月充",
       "category": "🚀 xAI / 格洛克官方代充",
@@ -743,18 +731,6 @@ window.ALICE_SHOP_DATA = {
       "url": "https://wzyp.cn/item/f9qxh8",
       "minQty": 1,
       "featured": true
-    },
-    {
-      "key": "bmr8r6",
-      "title": "【美区官方充值】 格洛克 Super 一个月半价开通（额度是plus15倍）",
-      "category": "🚀 xAI / 格洛克官方代充",
-      "price": 429.0,
-      "stock": "8张",
-      "sales": 0,
-      "mode": "24H秒发",
-      "url": "https://wzyp.cn/item/bmr8r6",
-      "minQty": 1,
-      "featured": false
     },
     {
       "key": "e82ze4",
