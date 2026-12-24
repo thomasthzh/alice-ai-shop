@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>天童爱丽丝AI的小店 · Millennium Digital Supply</title>
-  <meta name="description" content="聚合 30 家源头渠道、150+ 严选 AI 会员代充、克劳德、哈基米、格洛克、影音创作与海外开发配套，24H 自动秒发卡密。" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="聚合 103 家源头渠道、118 款严选在售现货：OpenAI / Codex 官方直充与质保成品号、哈基米 / 格洛克代充、海外实卡手机验证，24H 自动秒发卡密。" />
+  <link rel="canonical" href="https://thomasthzh.github.io/alice-ai-shop/" />
+  <link rel="stylesheet" href="./styles.css?v=20261225" />
 </head>
 <body>
   <!-- Ambient Overhead Light Ray (Resend / Linear Pattern) -->
@@ -15,7 +16,7 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="#top" class="nav-brand">
-        <img src="https://qn.ldxp.cn/d5/3a2e854e5e617926494ae61903a273.gif" alt="天童爱丽丝AI" class="nav-brand__avatar" width="30" height="30" />
+        <img src="./assets/avatar.gif" alt="天童爱丽丝AI" class="nav-brand__avatar" width="30" height="30" />
         <span class="nav-brand__name">天童爱丽丝AI</span>
         <span class="nav-brand__badge">已认证 · 保证金￥100</span>
       </a>
@@ -24,12 +25,13 @@
         <a href="#catalog" class="nav-link">严选目录</a>
         <a href="https://wzyp.cn/orderquery" target="_blank" rel="noopener" class="nav-link">查单提卡</a>
         <a href="https://wzyp.cn/shop/JIAJMX2L" target="_blank" rel="noopener" class="nav-link">链动原站 ↗</a>
+        <a href="https://profile.thomasthzh.top/" target="_blank" rel="noopener" class="nav-link">Thomas 主页 ↗</a>
       </nav>
 
       <div class="nav-actions">
         <button type="button" id="openCmdBtn" class="cmd-trigger" aria-label="打开快捷搜索面板">
           <span class="cmd-trigger__icon">⌕</span>
-          <span class="cmd-trigger__text">搜索 118 款正价官充与手机验证…</span>
+          <span class="cmd-trigger__text">搜索 118 款现货与手机验证…</span>
           <kbd class="cmd-kbd">⌘K</kbd>
         </button>
         <button type="button" id="themeToggle" class="icon-pill" aria-label="切换深浅模式" title="切换暗黑 / 浅色模式">
@@ -55,7 +57,7 @@
       </p>
 
       <div class="hero__actions">
-        <a href="#catalog" class="btn-primary-pill">浏览全部 118 款官方直充与手机验证</a>
+        <a href="#catalog" class="btn-primary-pill">浏览全部 118 款现货目录</a>
         <a href="https://wzyp.cn/shop/JIAJMX2L" target="_blank" rel="noopener" class="btn-ghost-pill">直达链动收银台 ↗</a>
         <div class="hero__coupons" aria-label="店铺满减券">
           <span class="discount-chip">满￥80 减￥3</span>
@@ -68,7 +70,7 @@
       <div class="metrics-strip">
         <div class="metric-item">
           <span class="metric-label">在售严选商品</span>
-          <strong class="metric-val" id="metricSkuCount">150</strong>
+          <strong class="metric-val" id="metricSkuCount">118</strong>
         </div>
         <div class="metric-item">
           <span class="metric-label">接入源头货源商</span>
@@ -95,7 +97,7 @@
         <button type="button" id="resetFiltersBtn" class="reset-link" hidden>重置全部</button>
       </div>
 
-      <!-- Facet 1: Categories (All 11 visible cleanly, zero scrollbar) -->
+      <!-- Facet 1: Categories -->
       <div class="facet-group">
         <button type="button" class="facet-toggle" aria-expanded="true" data-facet="cats">
           <span>商品专区 (6)</span>
@@ -111,10 +113,8 @@
           <span class="facet-chevron">⌄</span>
         </button>
         <div class="facet-body" id="facetMode">
-          <label class="facet-radio"><input type="radio" name="modeFilter" value="ALL" checked /> <span>全部方式</span></label>
-          <label class="facet-radio"><input type="radio" name="modeFilter" value="24H秒发" /> <span>⚡ 24H 自动秒发</span></label>
-          <label class="facet-radio"><input type="radio" name="modeFilter" value="人工协助" /> <span>👩‍💻 人工远程协助</span></label>
-          <label class="facet-radio"><input type="radio" name="modeFilter" value="免费干货" /> <span>📖 免费干货教程</span></label>
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="ALL" checked /> <span>全部方式 (118)</span></label>
+          <label class="facet-radio"><input type="radio" name="modeFilter" value="24H秒发" /> <span>⚡ 24H 自动秒发 (118)</span></label>
         </div>
       </div>
 
@@ -152,12 +152,13 @@
             type="search"
             id="searchInput"
             class="toolbar__input"
-            placeholder="输入关键词即时筛选（如 Plus、Pro 200、克劳德、哈基米、格洛克、Canva、手机验证）…"
+            placeholder="按 / 快速搜索（如 Plus、Pro 200、哈基米、格洛克、质保成品号、手机验证）…"
             autocomplete="off"
           />
         </div>
 
         <div class="toolbar__controls">
+          <button type="button" id="mobileFilterToggle" class="mobile-filter-toggle" aria-expanded="true" aria-controls="filterSidebar">筛选</button>
           <select id="sortSelect" class="toolbar__select" aria-label="排序方式">
             <option value="default">直充最前 · 低价优先</option>
             <option value="price-asc">纯价格由低到高</option>
@@ -231,7 +232,7 @@
   <!-- Non-Blocking Toast -->
   <div id="toastRegion" class="toast-region" aria-live="polite"></div>
 
-  <script src="./catalog.js"></script>
-  <script src="./app.js"></script>
+  <script src="./catalog.js?v=20261225"></script>
+  <script src="./app.js?v=20261225"></script>
 </body>
 </html>

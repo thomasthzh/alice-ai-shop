@@ -6,7 +6,7 @@ window.ALICE_SHOP_DATA = {
     "orderQueryUrl": "https://wzyp.cn/orderquery",
     "guideUrl": "https://wzyp.cn/item/vau8ze",
     "wechat": "TTAliceTHZH",
-    "avatar": "https://qn.ldxp.cn/d5/3a2e854e5e617926494ae61903a273.gif",
+    "avatar": "./assets/avatar.gif",
     "deposit": 100,
     "suppliersCount": 103,
     "ordersCount": 46,

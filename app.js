@@ -126,16 +126,36 @@
     return catName.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "").trim();
   }
 
+  function getStockCap(item) {
+    const raw = String(item.stock || "").trim();
+    const m = raw.match(/^(\d+)/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      return Number.isFinite(n) && n > 0 ? Math.min(999, n) : 1;
+    }
+    return 999;
+  }
+
   function calcBill(unitPrice, qty, isGuide) {
     if (isGuide) return { subtotal: 0, couponOff: 0, fee: 0, total: 0 };
-    const subtotal = +(unitPrice * qty).toFixed(2);
-    let off = 0;
+    const unitCents = Math.round(Number(unitPrice) * 100);
+    const subtotalCents = unitCents * qty;
+    let offCents = 0;
     for (const c of DATA.shop.coupons) {
-      if (subtotal >= c.min && c.off > off) off = c.off;
+      const minCents = Math.round(Number(c.min) * 100);
+      const cOffCents = Math.round(Number(c.off) * 100);
+      if (subtotalCents >= minCents && cOffCents > offCents) offCents = cOffCents;
     }
-    const after = Math.max(0, +(subtotal - off).toFixed(2));
-    const fee = +(after * DATA.shop.platformFeeRate).toFixed(2);
-    return { subtotal, couponOff: off, fee, total: +(after + fee).toFixed(2) };
+    const afterCents = Math.max(0, subtotalCents - offCents);
+    const rateBps = Math.round(Number(DATA.shop.platformFeeRate) * 10000);
+    const feeCents = Math.round((afterCents * rateBps) / 10000);
+    const totalCents = afterCents + feeCents;
+    return {
+      subtotal: subtotalCents / 100,
+      couponOff: offCents / 100,
+      fee: feeCents / 100,
+      total: totalCents / 100
+    };
   }
 
   function renderCategoryFacet() {
@@ -174,15 +194,14 @@
   }
 
   function isDirectRecharge(item) {
-    const t = (item.title || "") + " " + (item.category || "");
+    const cat = String(item.category || "");
+    const title = String(item.title || "");
     if (item.mode === "免费干货" || item.mode === "人工协助") return false;
-    if (/成品|拼享|拼车|共享|家庭组|独享号|母号|资格号|白号|普号|焚决|接验|手机验证|邮箱|虚拟卡|visa|服务器|azure|纯净环境ip/i.test(item.title || "")) {
-      // Explicit recharge keywords override if it's clearly a recharge CDK/top-up
-      if (!/直充|直冲|官方充值|官方正价|代充|卡充|卡冲|自助充值|额度|续费码|激活码|官充|官冲|cdk/i.test(item.title || "")) {
-        return false;
-      }
+    if (/质保成品号|成品号|手机验证/.test(cat)) return false;
+    if (/成品号|成品|拼享|拼车|共享|家庭组|独享号|母号|资格号|白号|普号|接验|手机验证|邮箱|虚拟卡|visa|服务器|azure|纯净环境ip/i.test(title)) {
+      return false;
     }
-    return /直充|直冲|官方充值|官方正价|代充|卡充|卡冲|自助充值|额度|续费码|激活码|官充|官冲|月充|年卡|cdk/i.test(t);
+    return /直充|直冲|官方充值|官方正价|代充|卡充|卡冲|自助充值|额度|续费码|激活码|官充|官冲|月充|年卡|cdk/i.test(title + " " + cat);
   }
 
   function itemTierRank(item) {
@@ -192,6 +211,16 @@
     return 2;
   }
 
+  function matchesQuery(it, rawQ) {
+    const q = rawQ.trim().toLowerCase();
+    if (!q) return true;
+    const key = String(it.key || "").toLowerCase();
+    if (q.startsWith("#")) return key.includes(q.slice(1));
+    const hay = (String(it.title || "") + " " + String(it.category || "")).toLowerCase();
+    if (hay.includes(q)) return true;
+    return q.length >= 4 && key.includes(q);
+  }
+
   function getFiltered() {
     const q = state.query.trim().toLowerCase();
     let arr = DATA.items.filter((it) => {
@@ -199,10 +228,7 @@
       if (state.mode !== "ALL" && it.mode !== state.mode) return false;
       if (!matchPriceRange(it.price, state.priceRange)) return false;
       if (state.onlyFeatured && !it.featured) return false;
-      if (q) {
-        const hay = (it.title + " " + it.category + " " + it.key).toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !matchesQuery(it, q)) return false;
       return true;
     });
     if (state.sort === "price-asc") {
@@ -347,7 +373,11 @@
     if (!item) return;
     const isGuide = item.mode === "免费干货";
     const isManual = item.mode === "人工协助";
+    const minQ = item.minQty || 1;
+    const maxQ = getStockCap(item);
+    state.drawerQty = Math.max(minQ, Math.min(maxQ, state.drawerQty));
     const bill = calcBill(item.price, state.drawerQty, isGuide);
+    const isShopHomeLink = !/\/item\/[a-z0-9]+$/i.test(String(item.url || ""));
 
     drawerContent.innerHTML = `
       <div class="drawer__header">
@@ -370,6 +400,8 @@
         <span class="pill-tag" style="background:var(--bg-subtle);color:var(--text-2);">库存：${escapeHtml(item.stock)}</span>
       </div>
 
+      ${isShopHomeLink ? `<div class="drawer-warn">提示：该 SKU 暂未记录独立直达链接，点击下方按钮将打开店铺主页，请按标题「${escapeHtml(item.title)}」下单。</div>` : ""}
+
       <div class="billing-panel">
         <div class="billing-row" style="padding-top:0;margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:10px;">
           <strong style="font-size:13px;">透明收银试算（含券与通道费）</strong>
@@ -378,11 +410,12 @@
               ? `<span class="mono" style="font-size:11.5px;">免费科普</span>`
               : `<div class="qty-pill">
                   <button type="button" id="dQtyDec">−</button>
-                  <input type="number" id="dQtyVal" value="${state.drawerQty}" min="${item.minQty || 1}" max="999" />
+                  <input type="number" id="dQtyVal" value="${state.drawerQty}" min="${minQ}" max="${maxQ}" />
                   <button type="button" id="dQtyInc">+</button>
                 </div>`
           }
         </div>
+        ${!isGuide && maxQ < 999 ? `<div class="stock-cap-note">已按当前现货库存限制上限：${maxQ} 件</div>` : ""}
         <div class="billing-row">
           <span>商品标价 × ${state.drawerQty}</span>
           <strong class="mono">${isGuide ? "￥0.00" : "￥" + bill.subtotal.toFixed(2)}</strong>
@@ -405,12 +438,13 @@
         <strong style="color:var(--text);display:block;margin-bottom:4px;">履约与售后保障</strong>
         • 支付方式：支付宝 / 微信支付（链动小铺官方直清担保）<br />
         • 提卡方式：付款后凭「联系方式 + 安全密码」自动弹出卡密<br />
-        • 售后客服：微信 <code class="mono-pill">${escapeHtml(DATA.shop.wechat)}</code>（备注订单号优先处理）
+        • 售后客服：微信 <code class="mono-pill">${escapeHtml(DATA.shop.wechat)}</code>（备注订单号优先处理）<br />
+        • 结算说明：链动收银台不接收预填数量，请进入后再次核对件数与优惠券
       </div>
 
       <div class="drawer__footer">
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="btn-primary-pill" style="width:100%;height:44px;">
-          ${isGuide ? "📖 打开商品详情免费阅读 ↗" : "⚡ 前往链动收银台立即提卡 ↗"}
+          ${isGuide ? "📖 打开商品详情免费阅读 ↗" : (isShopHomeLink ? "打开链动店铺主页选单 ↗" : "⚡ 前往链动收银台立即提卡 ↗")}
         </a>
         <button type="button" class="btn-ghost-pill" id="drawerCopyWx" style="width:100%;">
           💬 复制客服微信：${escapeHtml(DATA.shop.wechat)}
@@ -424,19 +458,18 @@
     const dec = document.getElementById("dQtyDec");
     const inc = document.getElementById("dQtyInc");
     const valEl = document.getElementById("dQtyVal");
-    const minQ = item.minQty || 1;
     if (dec && inc && valEl) {
       dec.addEventListener("click", () => {
         state.drawerQty = Math.max(minQ, state.drawerQty - 1);
         renderDrawer();
       });
       inc.addEventListener("click", () => {
-        state.drawerQty = Math.min(999, state.drawerQty + 1);
+        state.drawerQty = Math.min(maxQ, state.drawerQty + 1);
         renderDrawer();
       });
       valEl.addEventListener("change", () => {
         const n = parseInt(valEl.value, 10);
-        state.drawerQty = isNaN(n) ? minQ : Math.max(minQ, Math.min(999, n));
+        state.drawerQty = isNaN(n) ? minQ : Math.max(minQ, Math.min(maxQ, n));
         renderDrawer();
       });
     }
@@ -458,7 +491,7 @@
   function renderCmdList(q) {
     const term = q.trim().toLowerCase();
     const matches = DATA.items
-      .filter((it) => !term || (it.title + " " + it.category + " " + it.key).toLowerCase().includes(term))
+      .filter((it) => matchesQuery(it, term))
       .slice(0, 12);
 
     if (matches.length === 0) {
@@ -559,12 +592,40 @@
   resetFiltersBtn.addEventListener("click", resetAll);
   emptyResetBtn.addEventListener("click", resetAll);
 
+  const filterSidebar = document.getElementById("filterSidebar");
+  const mobileFilterToggle = document.getElementById("mobileFilterToggle");
+  if (filterSidebar && mobileFilterToggle) {
+    const syncMobileFilter = () => {
+      if (window.innerWidth <= 960) {
+        filterSidebar.classList.add("is-mobile-collapsed");
+        mobileFilterToggle.setAttribute("aria-expanded", "false");
+        mobileFilterToggle.textContent = "展开筛选";
+      } else {
+        filterSidebar.classList.remove("is-mobile-collapsed");
+        mobileFilterToggle.setAttribute("aria-expanded", "true");
+        mobileFilterToggle.textContent = "筛选";
+      }
+    };
+    syncMobileFilter();
+    mobileFilterToggle.addEventListener("click", () => {
+      const collapsed = filterSidebar.classList.toggle("is-mobile-collapsed");
+      mobileFilterToggle.setAttribute("aria-expanded", String(!collapsed));
+      mobileFilterToggle.textContent = collapsed ? "展开筛选" : "收起筛选";
+    });
+  }
+
   // Global Keyboard Shortcuts
   document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    const isTyping = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (cmdBackdrop.hidden) openCmd();
       else closeCmd();
+    } else if (e.key === "/" && !isTyping && cmdBackdrop.hidden) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
     } else if (e.key === "Escape") {
       if (!cmdBackdrop.hidden) closeCmd();
       else if (checkoutDrawer.classList.contains("is-open")) closeDrawer();

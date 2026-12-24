@@ -1326,14 +1326,60 @@ a {
   .catalog-layout {
     grid-template-columns: 1fr;
   }
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
   .sidebar {
     position: static;
   }
+  .sidebar.is-mobile-collapsed {
+    display: none;
+  }
+}
+
+.mobile-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.drawer:not(.is-open) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.drawer-warn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.stock-cap-note {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    transition-duration: 120ms !important;
-    transform: none !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .drawer:not(.is-open) {
+    display: none !important;
   }
 }
